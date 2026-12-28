@@ -39,7 +39,7 @@ function draw(){
 function reset(mode){stop();pos=0;hard=mode;for(let id of ['match','memory'])$(id).setAttribute('aria-pressed',String((id==='memory')===hard))
  let prev=String(order);do{order=[0,1,2,3,4];for(let i=4;i;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}while(String(order)===prev||order.join('')==='01234')
  $('tray').innerHTML='';for(let i of order){let b=document.createElement('button');b.className='tile';b.setAttribute('aria-label',word[i]+', '+names[i]);b.innerHTML=icon(i)+word[i];b.onclick=()=>{if(i!==pos){$('cue').textContent='Try again. '+prompt();speak([pos]);return}
- let kb=b.matches(':focus-visible');b.disabled=true;pos++;draw();$('cue').textContent=pos===5?'B I N G O! You spelled his name!':prompt();speak(pos===5?[0,1,2,3,4,5]:[i]);if(kb)($('tray').querySelector('button:enabled')||$('again')).focus()};$('tray').append(b)}
+ let kb=b.matches(':focus-visible');b.disabled=true;pos++;draw();$('cue').textContent=pos===5?'B I N G O! You spelled his name!':prompt();speak(pos===5?[i,0,1,2,3,4,5]:[i]);if(kb)($('tray').querySelector('button:enabled')||$('again')).focus()};$('tray').append(b)}
  draw();$('cue').textContent=hard?'Which letter comes first?':'Tap B on the bone.'}
 $('match').onclick=()=>reset(false);$('memory').onclick=()=>reset(true);$('again').onclick=()=>reset(hard);$('mute').onclick=()=>{stop();quiet=!quiet;$('mute').textContent=quiet?'Sound off':'Sound on'}
 $('hear').onclick=()=>speak([0,1,2,3,4,5]);$('hint').onclick=()=>{if(pos<5){point();$('cue').textContent='Find '+word[pos]+' on the '+names[pos]+'.';speak([pos])}}
